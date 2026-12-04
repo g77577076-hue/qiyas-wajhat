@@ -24,6 +24,7 @@
   function go(view, arg, noPush) {
     if (!noPush && S.view) S.stack.push([S.view, S.arg]);
     S.view = view; S.arg = arg;
+    var tt = $('#toast'); if (tt) tt.classList.remove('on');
     var titles = { home: 'مقاسات الواجهات', settings: 'بيانات الشغل', guide: 'إزاي تصوّر', mark: 'تحديد المقاسات', results: 'النتائج', export: 'التصدير' };
     $('#title').textContent = titles[view] || '';
     $('#backBtn').style.visibility = view === 'home' ? 'hidden' : 'visible';
